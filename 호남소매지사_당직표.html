@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>호남소매지사 3월 당직표</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1245b5;
+      --secondary: #6366f1;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(26,86,219,0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #1a56db 0%, #6366f1 100%);
+      color: #fff;
+      padding: 0;
+      box-shadow: 0 4px 20px rgba(26,86,219,0.25);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px;
+    }
+    .header-left { display: flex; align-items: center; gap: 14px; }
+    .header-logo {
+      width: 44px; height: 44px; background: rgba(255,255,255,0.2);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .header-title h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.3px; }
+    .header-title p { font-size: 0.78rem; opacity: 0.8; margin-top: 2px; }
+    .header-right { display: flex; align-items: center; gap: 10px; }
+    .today-badge {
+      background: rgba(255,255,255,0.2); border-radius: 20px;
+      padding: 6px 14px; font-size: 0.82rem; font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+    .admin-btn {
+      background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.4);
+      color: #fff; border-radius: 20px; padding: 6px 16px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s; backdrop-filter: blur(4px);
+    }
+    .admin-btn:hover { background: rgba(255,255,255,0.3); }
+
+    /* ── MAIN ── */
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 16px 60px; }
+
+    /* ── TODAY CARD ── */
+    #today-card {
+      background: linear-gradient(135deg, #1a56db 0%, #6366f1 100%);
+      color: #fff; border-radius: var(--radius);
+      padding: 22px 28px; margin-bottom: 28px;
+      box-shadow: 0 8px 32px rgba(26,86,219,0.25);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .today-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
+    .today-date-str { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
+    .today-duty-info { text-align: right; }
+    .today-name { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; }
+    .today-time { font-size: 0.9rem; opacity: 0.85; margin-top: 4px; }
+    .today-tag {
+      display: inline-block; background: rgba(255,255,255,0.2);
+      border-radius: 20px; padding: 3px 12px; font-size: 0.78rem; margin-top: 6px;
+    }
+    .no-duty-today { font-size: 1.1rem; opacity: 0.85; }
+
+    /* ── TABS ── */
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 9px 22px; border-radius: 20px; border: none;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      background: #fff; color: var(--text-light);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary); color: #fff;
+      box-shadow: 0 4px 16px rgba(26,86,219,0.25);
+    }
+    .tab-btn:hover:not(.active) { background: #e8effe; color: var(--primary); }
+
+    /* ── VIEWS ── */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* ── CALENDAR VIEW ── */
+    .calendar-header {
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      margin-bottom: 18px;
+    }
+    .cal-nav-btn {
+      background: #fff; border: none; border-radius: 50%;
+      width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: var(--shadow); font-size: 1.1rem; color: var(--primary);
+      transition: all 0.2s;
+    }
+    .cal-nav-btn:hover { background: var(--primary); color: #fff; }
+    .cal-month-title { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+    .calendar-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      gap: 6px; background: var(--card);
+      border-radius: var(--radius); padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .cal-dow {
+      text-align: center; font-size: 0.75rem; font-weight: 700;
+      padding: 6px 0; color: var(--text-light); text-transform: uppercase;
+    }
+    .cal-dow.sun { color: #ef4444; }
+    .cal-dow.sat { color: #3b82f6; }
+    .cal-cell {
+      min-height: 80px; border-radius: 10px; padding: 8px;
+      position: relative; transition: all 0.2s; cursor: default;
+    }
+    .cal-cell.empty { background: transparent; }
+    .cal-cell.has-duty { background: #eff6ff; cursor: pointer; }
+    .cal-cell.has-duty:hover { background: #dbeafe; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(26,86,219,0.12); }
+    .cal-cell.today-cell { outline: 2.5px solid var(--primary); background: #eff6ff; }
+    .cal-cell.weekend .cal-date-num { color: #3b82f6; }
+    .cal-cell.sunday .cal-date-num { color: #ef4444; }
+    .cal-date-num { font-size: 0.92rem; font-weight: 700; margin-bottom: 4px; }
+    .cal-duty-chip {
+      background: linear-gradient(135deg, #1a56db, #6366f1);
+      color: #fff; border-radius: 6px; padding: 3px 7px;
+      font-size: 0.72rem; font-weight: 600; line-height: 1.4;
+      display: block; margin-top: 3px;
+    }
+    .cal-duty-chip.weekend-chip { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+    .cal-cell.no-duty { opacity: 0.5; }
+
+    /* ── LIST VIEW ── */
+    .list-filter { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--border);
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      background: #fff; color: var(--text-light); transition: all 0.2s;
+    }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .duty-list { display: flex; flex-direction: column; gap: 10px; }
+    .duty-item {
+      background: var(--card); border-radius: var(--radius);
+      padding: 16px 20px; display: flex; align-items: center; gap: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06); transition: all 0.2s;
+    }
+    .duty-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .duty-item.today-item { border-left: 4px solid var(--primary); }
+    .duty-item.past { opacity: 0.55; }
+    .duty-date-block {
+      min-width: 64px; text-align: center;
+      background: #eff6ff; border-radius: 10px; padding: 8px 10px;
+    }
+    .duty-date-block .dd { font-size: 1.5rem; font-weight: 800; color: var(--primary); line-height: 1; }
+    .duty-date-block .dy { font-size: 0.75rem; color: var(--text-light); font-weight: 600; margin-top: 2px; }
+    .duty-date-block.weekend-block { background: #fff7ed; }
+    .duty-date-block.weekend-block .dd { color: #f59e0b; }
+    .duty-info { flex: 1; }
+    .duty-name-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .duty-name { font-size: 1.05rem; font-weight: 700; }
+    .duty-type-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 10px; border-radius: 20px;
+      background: #eff6ff; color: var(--primary);
+    }
+    .duty-type-badge.weekend { background: #fff7ed; color: #d97706; }
+    .duty-time-row { font-size: 0.83rem; color: var(--text-light); }
+    .duty-time-row span { margin-right: 10px; }
+    .today-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--primary); animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.5)} }
+
+    /* ── STATS VIEW ── */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .stat-card {
+      background: var(--card); border-radius: var(--radius); padding: 20px;
+      box-shadow: var(--shadow); text-align: center;
+    }
+    .stat-avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      margin: 0 auto 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; font-weight: 800; color: #fff;
+    }
+    .stat-name { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .stat-count { font-size: 2rem; font-weight: 800; color: var(--primary); line-height: 1; }
+    .stat-label { font-size: 0.78rem; color: var(--text-light); margin-top: 2px; }
+    .stat-detail { margin-top: 10px; font-size: 0.75rem; color: var(--text-light); line-height: 1.7; }
+
+    /* ── ADMIN PANEL ── */
+    #admin-panel {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(15,23,42,0.55); backdrop-filter: blur(4px);
+      align-items: flex-start; justify-content: center; padding: 20px;
+      overflow-y: auto;
+    }
+    #admin-panel.open { display: flex; }
+    .admin-modal {
+      background: #fff; border-radius: 20px;
+      width: 100%; max-width: 700px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.2);
+      overflow: hidden; margin: auto;
+    }
+    .admin-modal-header {
+      background: linear-gradient(135deg, #1a56db, #6366f1);
+      color: #fff; padding: 20px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .admin-modal-header h2 { font-size: 1.1rem; font-weight: 700; }
+    .admin-close-btn {
+      background: rgba(255,255,255,0.2); border: none; color: #fff;
+      width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+      font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .admin-close-btn:hover { background: rgba(255,255,255,0.35); }
+    .admin-modal-body { padding: 24px; }
+    .admin-section-title {
+      font-size: 0.9rem; font-weight: 700; color: var(--primary);
+      border-bottom: 2px solid #eff6ff; padding-bottom: 8px; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    /* Add/Edit Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-light); }
+    .form-group input, .form-group select, .form-group textarea {
+      border: 1.5px solid var(--border); border-radius: 8px;
+      padding: 9px 12px; font-size: 0.88rem; outline: none;
+      transition: border-color 0.2s; font-family: inherit;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+    .form-actions { display: flex; gap: 10px; margin-top: 16px; justify-content: flex-end; }
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      border-radius: 8px; padding: 10px 24px; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      background: #f1f5f9; color: var(--text); border: none;
+      border-radius: 8px; padding: 10px 20px; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+    /* Admin list */
+    .admin-list { max-height: 360px; overflow-y: auto; }
+    .admin-list-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 10px; margin-bottom: 8px;
+      background: #f8fafc; transition: background 0.2s;
+    }
+    .admin-list-item:hover { background: #eff6ff; }
+    .admin-list-date {
+      min-width: 54px; background: #eff6ff; border-radius: 8px;
+      text-align: center; padding: 6px;
+    }
+    .admin-list-date .d { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+    .admin-list-date .w { font-size: 0.7rem; color: var(--text-light); }
+    .admin-list-info { flex: 1; }
+    .admin-list-info .n { font-size: 0.95rem; font-weight: 700; }
+    .admin-list-info .t { font-size: 0.78rem; color: var(--text-light); }
+    .admin-list-actions { display: flex; gap: 6px; }
+    .btn-edit {
+      background: #eff6ff; color: var(--primary); border: none;
+      border-radius: 6px; padding: 5px 12px; font-size: 0.78rem;
+      font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-edit:hover { background: var(--primary); color: #fff; }
+    .btn-delete {
+      background: #fee2e2; color: #ef4444; border: none;
+      border-radius: 6px; padding: 5px 12px; font-size: 0.78rem;
+      font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-delete:hover { background: #ef4444; color: #fff; }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #1e293b; color: #fff; padding: 12px 24px; border-radius: 30px;
+      font-size: 0.88rem; font-weight: 600; z-index: 999;
+      transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), opacity 0.35s;
+      opacity: 0; pointer-events: none; white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    #toast.success { background: var(--success); }
+    #toast.error { background: var(--danger); }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .header-inner { padding: 12px 14px; }
+      .header-title h1 { font-size: 1rem; }
+      .today-badge { display: none; }
+      #today-card { padding: 18px 18px; }
+      .today-date-str { font-size: 1.2rem; }
+      .today-name { font-size: 1.3rem; }
+      .calendar-grid { padding: 10px; gap: 4px; }
+      .cal-cell { min-height: 60px; padding: 5px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="header-logo">📋</div>
+      <div class="header-title">
+        <h1>호남소매지사 당직표</h1>
+        <p>2026년 3월 · 주중/주말 실적 당직</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="today-badge" id="header-today-badge"></div>
+      <button class="admin-btn" onclick="openAdmin()">⚙️ 관리자</button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+  <!-- TODAY CARD -->
+  <div id="today-card"></div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('calendar',this)">📅 달력</button>
+    <button class="tab-btn" onclick="switchTab('list',this)">📋 목록</button>
+    <button class="tab-btn" onclick="switchTab('stats',this)">📊 통계</button>
+  </div>
+
+  <!-- CALENDAR VIEW -->
+  <div id="view-calendar" class="view active">
+    <div class="calendar-header">
+      <button class="cal-nav-btn" onclick="changeMonth(-1)">&#8249;</button>
+      <div class="cal-month-title" id="cal-month-title"></div>
+      <button class="cal-nav-btn" onclick="changeMonth(1)">&#8250;</button>
+    </div>
+    <div class="calendar-grid" id="calendar-grid"></div>
+  </div>
+
+  <!-- LIST VIEW -->
+  <div id="view-list" class="view">
+    <div class="list-filter">
+      <button class="filter-btn active" onclick="filterList('all',this)">전체</button>
+      <button class="filter-btn" onclick="filterList('weekday',this)">주중</button>
+      <button class="filter-btn" onclick="filterList('weekend',this)">주말</button>
+      <button class="filter-btn" onclick="filterList('upcoming',this)">남은 일정</button>
+    </div>
+    <div class="duty-list" id="duty-list"></div>
+  </div>
+
+  <!-- STATS VIEW -->
+  <div id="view-stats" class="view">
+    <div class="stats-grid" id="stats-grid"></div>
+  </div>
+</main>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel">
+  <div class="admin-modal">
+    <div class="admin-modal-header">
+      <h2>⚙️ 당직표 관리</h2>
+      <button class="admin-close-btn" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-modal-body">
+      <!-- ADD / EDIT FORM -->
+      <div class="admin-section-title">
+        <span id="form-mode-icon">➕</span>
+        <span id="form-mode-title">새 일정 추가</span>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>날짜 *</label>
+          <input type="date" id="f-date" min="2026-03-01" max="2026-03-31" />
+        </div>
+        <div class="form-group">
+          <label>요일</label>
+          <input type="text" id="f-dow" placeholder="자동 입력" readonly style="background:#f8fafc" />
+        </div>
+        <div class="form-group">
+          <label>담당자 *</label>
+          <input type="text" id="f-name" placeholder="예: 이정훈" />
+        </div>
+        <div class="form-group">
+          <label>시간 *</label>
+          <input type="text" id="f-time" placeholder="예: 18:00~19:00" />
+        </div>
+        <div class="form-group full">
+          <label>근무내용 *</label>
+          <input type="text" id="f-content" placeholder="예: 주중 실적 당직" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <input type="hidden" id="edit-index" value="-1" />
+        <button class="btn-secondary" onclick="resetForm()">초기화</button>
+        <button class="btn-primary" onclick="saveSchedule()">💾 저장</button>
+      </div>
+
+      <br/>
+      <!-- LIST -->
+      <div class="admin-section-title">📝 전체 일정 목록</div>
+      <div class="admin-list" id="admin-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ─── DEFAULT DATA ───
+const DEFAULT_DATA = [
+  {date:'2026-03-12',dow:'목',time:'18:00~19:00',name:'이정훈',content:'주중 실적 당직'},
+  {date:'2026-03-13',dow:'금',time:'18:00~19:00',name:'김미진',content:'주중 실적 당직'},
+  {date:'2026-03-14',dow:'토',time:'12:00~19:00',name:'임수환',content:'주말 실적 당직'},
+  {date:'2026-03-16',dow:'월',time:'18:00~19:00',name:'박성윤',content:'주중 실적 당직'},
+  {date:'2026-03-17',dow:'화',time:'18:00~19:00',name:'김서영',content:'주중 실적 당직'},
+  {date:'2026-03-18',dow:'수',time:'18:00~19:00',name:'송영기',content:'주중 실적 당직'},
+  {date:'2026-03-19',dow:'목',time:'18:00~19:00',name:'김무석',content:'주중 실적 당직'},
+  {date:'2026-03-20',dow:'금',time:'18:00~19:00',name:'이정훈',content:'주중 실적 당직'},
+  {date:'2026-03-21',dow:'토',time:'12:00~19:00',name:'박성윤',content:'주말 실적 당직'},
+  {date:'2026-03-23',dow:'월',time:'18:00~19:00',name:'김미진',content:'주중 실적 당직'},
+  {date:'2026-03-24',dow:'화',time:'18:00~19:00',name:'박성윤',content:'주중 실적 당직'},
+  {date:'2026-03-25',dow:'수',time:'18:00~19:00',name:'김서영',content:'주중 실적 당직'},
+  {date:'2026-03-26',dow:'목',time:'18:00~19:00',name:'송영기',content:'주중 실적 당직'},
+  {date:'2026-03-27',dow:'금',time:'18:00~19:00',name:'김무석',content:'주중 실적 당직'},
+  {date:'2026-03-28',dow:'토',time:'12:00~19:00',name:'이정훈',content:'주말 실적 당직'},
+  {date:'2026-03-30',dow:'월',time:'18:00~19:00',name:'이정훈',content:'주중 실적 당직'},
+  {date:'2026-03-31',dow:'화',time:'18:00~19:00',name:'김미진',content:'주중 실적 당직'},
+];
+
+// ─── COLORS per person ───
+const PERSON_COLORS = [
+  '#1a56db','#6366f1','#10b981','#f59e0b','#ef4444','#8b5cf6','#0891b2','#db2777'
+];
+let personColorMap = {};
+function getPersonColor(name) {
+  if (!personColorMap[name]) {
+    const names = Object.keys(personColorMap);
+    personColorMap[name] = PERSON_COLORS[names.length % PERSON_COLORS.length];
+  }
+  return personColorMap[name];
+}
+
+// ─── LOAD / SAVE DATA ───
+function loadData() {
+  const raw = localStorage.getItem('honam_duty_2026_03');
+  if (raw) { try { return JSON.parse(raw); } catch(e){} }
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+function saveData(data) {
+  localStorage.setItem('honam_duty_2026_03', JSON.stringify(data));
+}
+let scheduleData = loadData();
+
+// ─── UTILS ───
+const DOW_KR = ['일','월','화','수','목','금','토'];
+function getDow(dateStr) {
+  const d = new Date(dateStr); return DOW_KR[d.getDay()];
+}
+function isWeekend(dateStr) {
+  const day = new Date(dateStr).getDay(); return day === 0 || day === 6;
+}
+function isSunday(dateStr) { return new Date(dateStr).getDay() === 0; }
+function isSaturday(dateStr) { return new Date(dateStr).getDay() === 6; }
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function formatDateFull(dateStr) {
+  const [y,m,d] = dateStr.split('-');
+  return `${y}년 ${parseInt(m)}월 ${parseInt(d)}일 (${getDow(dateStr)})`;
+}
+function getInitials(name) { return name.slice(0,1); }
+
+// ─── TODAY CARD ───
+function renderTodayCard() {
+  const today = todayStr();
+  const todayDow = getDow(today);
+  const todayDuty = scheduleData.find(s => s.date === today);
+  const card = document.getElementById('today-card');
+  const dateDisplay = formatDateFull(today);
+  document.getElementById('header-today-badge').textContent = `오늘 ${parseInt(today.split('-')[2])}일 (${todayDow})`;
+
+  if (todayDuty) {
+    card.innerHTML = `
+      <div>
+        <div class="today-label">📅 오늘의 당직</div>
+        <div class="today-date-str">${dateDisplay}</div>
+      </div>
+      <div class="today-duty-info">
+        <div class="today-name">👤 ${todayDuty.name}</div>
+        <div class="today-time">⏰ ${todayDuty.time}</div>
+        <span class="today-tag">${todayDuty.content}</span>
+      </div>
+    `;
+  } else {
+    // find next duty
+    const upcoming = scheduleData.filter(s => s.date >= today).sort((a,b)=>a.date.localeCompare(b.date));
+    if (upcoming.length > 0) {
+      const next = upcoming[0];
+      const diff = Math.round((new Date(next.date) - new Date(today)) / 86400000);
+      card.innerHTML = `
+        <div>
+          <div class="today-label">📅 오늘은 당직 없음</div>
+          <div class="today-date-str">${dateDisplay}</div>
+        </div>
+        <div class="today-duty-info">
+          <div class="today-label">다음 당직까지 D-${diff}</div>
+          <div class="today-name" style="font-size:1.2rem">👤 ${next.name}</div>
+          <div class="today-time">📆 ${parseInt(next.date.split('-')[2])}일 (${next.dow}) ${next.time}</div>
+          <span class="today-tag">${next.content}</span>
+        </div>
+      `;
+    } else {
+      card.innerHTML = `
+        <div>
+          <div class="today-label">📅 오늘</div>
+          <div class="today-date-str">${dateDisplay}</div>
+        </div>
+        <div><div class="no-duty-today">이번 달 남은 당직 없음 ✅</div></div>
+      `;
+    }
+  }
+}
+
+// ─── CALENDAR VIEW ───
+let calYear = 2026, calMonth = 3;
+function renderCalendar() {
+  document.getElementById('cal-month-title').textContent = `${calYear}년 ${calMonth}월`;
+  const grid = document.getElementById('calendar-grid');
+  grid.innerHTML = '';
+  const dows = ['일','월','화','수','목','금','토'];
+  const classes = ['sun','','','','','','sat'];
+  dows.forEach((d,i) => {
+    const el = document.createElement('div');
+    el.className = 'cal-dow ' + classes[i];
+    el.textContent = d;
+    grid.appendChild(el);
+  });
+  const firstDay = new Date(calYear, calMonth-1, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth, 0).getDate();
+  const today = todayStr();
+
+  for (let i=0; i<firstDay; i++) {
+    const emp = document.createElement('div'); emp.className = 'cal-cell empty'; grid.appendChild(emp);
+  }
+  for (let d=1; d<=daysInMonth; d++) {
+    const dateStr = `${calYear}-${String(calMonth).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const duty = scheduleData.find(s => s.date === dateStr);
+    const dayOfWeek = new Date(dateStr).getDay();
+    const cell = document.createElement('div');
+    let cls = 'cal-cell';
+    if (!duty) cls += ' no-duty';
+    else cls += ' has-duty';
+    if (dateStr === today) cls += ' today-cell';
+    if (dayOfWeek === 6) cls += ' weekend';
+    if (dayOfWeek === 0) cls += ' sunday';
+    cell.className = cls;
+
+    let html = `<div class="cal-date-num">${d}</div>`;
+    if (duty) {
+      const isWE = isWeekend(dateStr);
+      html += `<span class="cal-duty-chip ${isWE?'weekend-chip':''}">${duty.name}<br/>${duty.time}</span>`;
+      cell.onclick = () => showDetailToast(duty);
+    }
+    cell.innerHTML = html;
+    grid.appendChild(cell);
+  }
+}
+function changeMonth(delta) {
+  calMonth += delta;
+  if (calMonth < 1) { calMonth = 12; calYear--; }
+  if (calMonth > 12) { calMonth = 1; calYear++; }
+  renderCalendar();
+}
+function showDetailToast(duty) {
+  showToast(`${duty.date.split('-')[2]}일(${duty.dow}) · ${duty.name} · ${duty.time} · ${duty.content}`, 'success');
+}
+
+// ─── LIST VIEW ───
+let currentFilter = 'all';
+function renderList(filter) {
+  currentFilter = filter || currentFilter;
+  const today = todayStr();
+  let data = [...scheduleData].sort((a,b)=>a.date.localeCompare(b.date));
+  if (currentFilter === 'weekday') data = data.filter(s => !isWeekend(s.date));
+  if (currentFilter === 'weekend') data = data.filter(s => isWeekend(s.date));
+  if (currentFilter === 'upcoming') data = data.filter(s => s.date >= today);
+  const list = document.getElementById('duty-list');
+  if (data.length === 0) { list.innerHTML = '<div style="text-align:center;padding:40px;color:#94a3b8;font-size:0.95rem;">해당 일정이 없습니다 📭</div>'; return; }
+  list.innerHTML = data.map(s => {
+    const isWE = isWeekend(s.date);
+    const isTod = s.date === today;
+    const isPast = s.date < today;
+    const day = parseInt(s.date.split('-')[2]);
+    return `
+      <div class="duty-item${isTod?' today-item':''}${isPast?' past':''}">
+        <div class="duty-date-block${isWE?' weekend-block':''}">
+          <div class="dd">${day}</div>
+          <div class="dy">${s.dow}</div>
+        </div>
+        <div class="duty-info">
+          <div class="duty-name-row">
+            ${isTod ? '<div class="today-dot"></div>' : ''}
+            <div class="duty-name">${s.name}</div>
+            <span class="duty-type-badge${isWE?' weekend':''}">${isWE?'주말':'주중'}</span>
+          </div>
+          <div class="duty-time-row">
+            <span>⏰ ${s.time}</span>
+            <span>📌 ${s.content}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+function filterList(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderList(type);
+}
+
+// ─── STATS VIEW ───
+function renderStats() {
+  const countMap = {};
+  scheduleData.forEach(s => {
+    if (!countMap[s.name]) countMap[s.name] = { total:0, weekday:0, weekend:0, dates:[] };
+    countMap[s.name].total++;
+    if (isWeekend(s.date)) countMap[s.name].weekend++; else countMap[s.name].weekday++;
+    countMap[s.name].dates.push(`${parseInt(s.date.split('-')[2])}일(${s.dow})`);
+  });
+  const sorted = Object.entries(countMap).sort((a,b)=>b[1].total-a[1].total);
+  const grid = document.getElementById('stats-grid');
+  grid.innerHTML = sorted.map(([name, info]) => {
+    const color = getPersonColor(name);
+    return `
+      <div class="stat-card">
+        <div class="stat-avatar" style="background:${color}">${getInitials(name)}</div>
+        <div class="stat-name">${name}</div>
+        <div class="stat-count">${info.total}</div>
+        <div class="stat-label">회 당직</div>
+        <div class="stat-detail">
+          주중 ${info.weekday}회 · 주말 ${info.weekend}회<br/>
+          ${info.dates.join(' · ')}
+        </div>
+      </div>
+    `;
+  }).join('');
+  // Pre-assign colors for all people
+  sorted.forEach(([name]) => getPersonColor(name));
+}
+
+// ─── TABS ───
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  if (name==='list') renderList();
+  if (name==='stats') renderStats();
+}
+
+// ─── ADMIN ───
+function openAdmin() {
+  renderAdminList();
+  document.getElementById('admin-panel').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeAdmin() {
+  document.getElementById('admin-panel').classList.remove('open');
+  document.body.style.overflow='';
+  resetForm();
+}
+document.getElementById('admin-panel').addEventListener('click', function(e) {
+  if (e.target === this) closeAdmin();
+});
+
+function renderAdminList() {
+  const sorted = [...scheduleData].sort((a,b)=>a.date.localeCompare(b.date));
+  const list = document.getElementById('admin-list');
+  if (sorted.length === 0) { list.innerHTML = '<div style="text-align:center;padding:24px;color:#94a3b8;">등록된 일정이 없습니다</div>'; return; }
+  list.innerHTML = sorted.map((s,i) => {
+    const realIdx = scheduleData.indexOf(s);
+    const day = parseInt(s.date.split('-')[2]);
+    return `
+      <div class="admin-list-item">
+        <div class="admin-list-date">
+          <div class="d">${day}</div>
+          <div class="w">${s.dow}</div>
+        </div>
+        <div class="admin-list-info">
+          <div class="n">${s.name}</div>
+          <div class="t">${s.time} · ${s.content}</div>
+        </div>
+        <div class="admin-list-actions">
+          <button class="btn-edit" onclick="editItem(${realIdx})">수정</button>
+          <button class="btn-delete" onclick="deleteItem(${realIdx})">삭제</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function editItem(idx) {
+  const s = scheduleData[idx];
+  document.getElementById('f-date').value = s.date;
+  document.getElementById('f-dow').value = s.dow;
+  document.getElementById('f-name').value = s.name;
+  document.getElementById('f-time').value = s.time;
+  document.getElementById('f-content').value = s.content;
+  document.getElementById('edit-index').value = idx;
+  document.getElementById('form-mode-icon').textContent = '✏️';
+  document.getElementById('form-mode-title').textContent = '일정 수정';
+  document.getElementById('f-date').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function deleteItem(idx) {
+  if (!confirm('이 당직 일정을 삭제하시겠습니까?')) return;
+  scheduleData.splice(idx, 1);
+  saveData(scheduleData);
+  refreshAll();
+  renderAdminList();
+  showToast('삭제되었습니다', 'error');
+}
+
+function saveSchedule() {
+  const date = document.getElementById('f-date').value.trim();
+  const name = document.getElementById('f-name').value.trim();
+  const time = document.getElementById('f-time').value.trim();
+  const content = document.getElementById('f-content').value.trim();
+  if (!date || !name || !time || !content) { showToast('필수 항목을 모두 입력해주세요', 'error'); return; }
+  const dow = getDow(date);
+  document.getElementById('f-dow').value = dow;
+  const idx = parseInt(document.getElementById('edit-index').value);
+  const item = { date, dow, time, name, content };
+  if (idx >= 0) {
+    scheduleData[idx] = item;
+    showToast('수정되었습니다 ✅', 'success');
+  } else {
+    scheduleData.push(item);
+    showToast('추가되었습니다 ✅', 'success');
+  }
+  saveData(scheduleData);
+  refreshAll();
+  renderAdminList();
+  resetForm();
+}
+
+function resetForm() {
+  document.getElementById('f-date').value='';
+  document.getElementById('f-dow').value='';
+  document.getElementById('f-name').value='';
+  document.getElementById('f-time').value='';
+  document.getElementById('f-content').value='';
+  document.getElementById('edit-index').value='-1';
+  document.getElementById('form-mode-icon').textContent='➕';
+  document.getElementById('form-mode-title').textContent='새 일정 추가';
+}
+
+// Auto-fill DOW on date change
+document.getElementById('f-date').addEventListener('change', function() {
+  if (this.value) document.getElementById('f-dow').value = getDow(this.value);
+});
+
+function refreshAll() {
+  renderTodayCard();
+  renderCalendar();
+  const activeView = document.querySelector('.view.active');
+  if (activeView && activeView.id === 'view-list') renderList();
+  if (activeView && activeView.id === 'view-stats') renderStats();
+}
+
+// ─── TOAST ───
+let toastTimer;
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = ''; }, 2800);
+}
+
+// ─── INIT ───
+window.addEventListener('DOMContentLoaded', () => {
+  // Pre-assign person colors
+  scheduleData.forEach(s => getPersonColor(s.name));
+  renderTodayCard();
+  renderCalendar();
+});
+</script>
+</body>
+</html>
